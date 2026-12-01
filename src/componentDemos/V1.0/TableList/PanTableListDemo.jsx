@@ -1,8 +1,10 @@
 import { useContext, useEffect, useState } from "react";
-import { Box, Tabs, Tab } from "@mui/material";
+import { Box, IconButton, Tabs, Tab } from "@mui/material";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import PanListTable from "../../../rcl/v1.0/ListTable/PanListTable";
 import { getJson } from "pankosmia-lib/http";
 import { debugContext, netContext } from "../../../rcl";
+import { enqueueSnackbar } from "notistack";
 
 export default function PanListTableDemo() {
   const [summary, setSummary] = useState(null);
@@ -45,6 +47,23 @@ export default function PanListTableDemo() {
     }
   }, [enabledRef.current]);
 
+  // Row click
+  const handleItemClick = (entry) => {
+    const label = entry.abbreviation || entry.name || entry.local_path || "?";
+    enqueueSnackbar(`Item clicked: ${label}`, { variant: "info" });
+  };
+
+  // Test button (shown in the row actions, next to the info button)
+  const testButton = (
+    <IconButton
+      onClick={() =>
+        enqueueSnackbar("Test button clicked", { variant: "success" })
+      }
+    >
+      <MoreVertIcon />
+    </IconButton>
+  );
+
   return (
     <Box>
       <Tabs
@@ -55,8 +74,20 @@ export default function PanListTableDemo() {
         <Tab label="Door43 Summary" />
       </Tabs>
 
-      {activeTab === 0 && <PanListTable list={summary} />}
-      {activeTab === 1 && <PanListTable list={summaryDoor43} />}
+      {activeTab === 0 && (
+        <PanListTable
+          list={summary}
+          onItemClick={handleItemClick}
+          IconButtonSecondary={testButton}
+        />
+      )}
+      {activeTab === 1 && (
+        <PanListTable
+          list={summaryDoor43}
+          onItemClick={handleItemClick}
+          IconButtonSecondary={testButton}
+        />
+      )}
     </Box>
   );
 }
