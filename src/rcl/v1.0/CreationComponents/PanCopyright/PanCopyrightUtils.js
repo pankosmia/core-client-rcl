@@ -77,6 +77,7 @@ export function buildCopyrightString(option, c, t) {
 
       if (license?.versioned && !c.version) return "";
 
+      const licenseName = license?.i18nKey ? t(license.value) : license?.value;
       const licenseText = license
         ? license.i18n
           ? fixedText(license.value, t)

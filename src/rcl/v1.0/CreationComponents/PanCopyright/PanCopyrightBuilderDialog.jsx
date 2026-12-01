@@ -59,7 +59,7 @@ export default function PanCopyrightBuilderDialog({
     if (!isCopyrightValid("builder", builder)) return;
 
     // The free-format field already shows a © adornment, so strip a leading one
-    const result = buildCopyrightString("builder", builder).replace(
+    const result = buildCopyrightString("builder", builder, t).replace(
       /^©\s*/,
       "",
     );
