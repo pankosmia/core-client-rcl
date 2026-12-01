@@ -127,7 +127,7 @@ export default function PanCopyrightBuilderDialog({
             {noneItem}
             {COPYRIGHT_LICENSES.map((l) => (
               <MenuItem key={l.value} value={l.value}>
-                {l.value}
+                {l.i18n ? t(l.value) : l.value}
               </MenuItem>
             ))}
           </TextField>

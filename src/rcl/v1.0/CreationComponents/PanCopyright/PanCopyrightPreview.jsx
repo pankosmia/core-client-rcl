@@ -8,7 +8,8 @@ export default function PanCopyrightPreview({ optionCopyright, copyright }) {
   const { i18nRef } = useContext(I18nContext);
   const t = (key) => doI18n(`library:pankosmia-rcl:${key}`, i18nRef.current);
 
-  const preview = buildCopyrightString(optionCopyright, copyright);
+  // Pass t so the preview shows translated fixed texts
+  const preview = buildCopyrightString(optionCopyright, copyright, t);
 
   return (
     <Box
