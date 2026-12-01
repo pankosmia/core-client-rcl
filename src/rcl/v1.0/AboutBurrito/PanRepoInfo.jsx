@@ -84,15 +84,13 @@ export default function PanRepoInfo({
 
   /* Field rules: return an i18n key when invalid, or null when valid */
   const validateAbbreviation = (value) => {
-    if (value.trim() === "")
-      return "pages:core-contenthandler-generic:required_field";
+    if (value.trim() === "") return "library:pankosmia-rcl:required_field";
     // TODO: add the real abbreviation rules here (pattern, length, ...)
     return null;
   };
 
   const validateName = (value) => {
-    if (value.trim() === "")
-      return "pages:core-contenthandler-generic:required_field";
+    if (value.trim() === "") return "library:pankosmia-rcl:required_field";
     // TODO: add the real name rules here
     return null;
   };
@@ -116,15 +114,15 @@ export default function PanRepoInfo({
   /* Rows displayed in view mode on the Details tab */
   const detailsRows = [
     {
-      label: "pages:core-contenthandler-generic:abbreviation",
+      label: "library:pankosmia-rcl:abbreviation",
       value: details.abbreviation,
     },
     {
-      label: "pages:core-contenthandler-generic:repo_name",
+      label: "library:pankosmia-rcl:repo_name",
       value: details.name,
     },
     {
-      label: "pages:core-contenthandler-generic:description",
+      label: "library:pankosmia-rcl:description",
       value: details.description,
     },
   ];
@@ -226,10 +224,7 @@ export default function PanRepoInfo({
         setEditModeState(false);
         onSaved?.(updated);
       } else {
-        console.error(
-          t("pages:core-contenthandler-generic:error_data"),
-          response,
-        );
+        console.error(t("library:pankosmia-rcl:error_data"), response);
       }
     } catch (e) {
       console.error(e);
@@ -248,7 +243,7 @@ export default function PanRepoInfo({
   ) : isEditMode ? (
     <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
       <Button variant="contained" disabled={!canSave} onClick={save}>
-        {t("pages:core-contenthandler-generic:edit")}
+        {t("library:pankosmia-rcl:edit")}
       </Button>
     </Box>
   ) : null;
@@ -266,18 +261,9 @@ export default function PanRepoInfo({
         }}
       >
         <Tabs value={tab} onChange={handleTabChange}>
-          <Tab
-            value="details"
-            label={t("pages:core-contenthandler-generic:details")}
-          />
-          <Tab
-            value="language"
-            label={t("pages:core-contenthandler-generic:language")}
-          />
-          <Tab
-            value="copyright"
-            label={t("pages:core-contenthandler-generic:copyright")}
-          />
+          <Tab value="details" label={t("library:pankosmia-rcl:details")} />
+          <Tab value="language" label={t("library:pankosmia-rcl:language")} />
+          <Tab value="copyright" label={t("library:pankosmia-rcl:copyright")} />
         </Tabs>
 
         {!readOnly && (
@@ -286,7 +272,7 @@ export default function PanRepoInfo({
             variant={isEditMode ? "contained" : "outlined"}
             onClick={handleToggleEditMode}
           >
-            {t("pages:core-contenthandler-generic:edit_mode")}
+            {t("library:pankosmia-rcl:edit_mode")}
           </Button>
         )}
       </Box>
@@ -304,7 +290,7 @@ export default function PanRepoInfo({
             )}
             {repoInfo.generated_date && (
               <PanPillTypography
-                text={`${t("pages:core-contenthandler-generic:dateUdapted")} ${repoInfo.generated_date}`}
+                text={`${t("library:pankosmia-rcl:dateUdapted")} ${repoInfo.generated_date}`}
               />
             )}
           </Stack>
@@ -332,7 +318,7 @@ export default function PanRepoInfo({
                 required
                 error={!!abbreviationError}
                 helperText={abbreviationError ? t(abbreviationError) : " "}
-                label={t("pages:core-contenthandler-generic:abbreviation")}
+                label={t("library:pankosmia-rcl:abbreviation")}
                 value={details.abbreviation}
                 onChange={(e) =>
                   setDetails((d) => ({ ...d, abbreviation: e.target.value }))
@@ -343,7 +329,7 @@ export default function PanRepoInfo({
                 required
                 error={!!nameError}
                 helperText={nameError ? t(nameError) : " "}
-                label={t("pages:core-contenthandler-generic:repo_name")}
+                label={t("library:pankosmia-rcl:repo_name")}
                 value={details.name}
                 onChange={(e) =>
                   setDetails((d) => ({ ...d, name: e.target.value }))
@@ -351,7 +337,7 @@ export default function PanRepoInfo({
               />
               <TextField
                 fullWidth
-                label={t("pages:core-contenthandler-generic:description")}
+                label={t("library:pankosmia-rcl:description")}
                 value={details.description}
                 onChange={(e) =>
                   setDetails((d) => ({ ...d, description: e.target.value }))
