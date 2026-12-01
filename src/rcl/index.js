@@ -52,10 +52,7 @@ import PanCopyright from "./v1.0/CreationComponents/PanCopyright/PanCopyright";
 import PanCopyrightWrapper from "./v1.0/CreationComponents/PanCopyright/PanCopyrightWrapper";
 import PanLanguagePicker from "./v1.0/CreationComponents/PanLanguagePicker/PanLanguagePicker";
 import PanLanguagePickerWrapper from "./v1.0/CreationComponents/PanLanguagePicker/PanLanguagePickerWrapper";
-import {
-  parseCopyright,
-  buildCopyrightString,
-} from "./v1.0/CreationComponents/PanCopyright/PanCopyrightUtils";
+import PanRepoInfo from "./v1.0/AboutBurrito/PanRepoInfo";
 export {
   AssetDownloadButton,
   AssetDownloadDialog,
@@ -111,6 +108,5 @@ export {
   PanPillTypography,
   PanLanguagePickerWrapper,
   PanCopyrightWrapper,
-  parseCopyright,
-  buildCopyrightString,
+  PanRepoInfo,
 };

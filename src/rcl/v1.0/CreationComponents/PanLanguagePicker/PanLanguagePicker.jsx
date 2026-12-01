@@ -385,7 +385,7 @@ export default function PanLanguagePicker({
           </Grid>
         </Grid>
       )}
-      <FormControl sx={{ mt: 2 }}>
+      <FormControl sx={{ mb: 2 }}>
         <FormLabel
           sx={{
             color: "text.secondary",
@@ -407,16 +407,18 @@ export default function PanLanguagePicker({
             })
           }
         >
-          <FormControlLabel
-            value="ltr"
-            control={<Radio />}
-            label={doI18n("library:pankosmia-rcl:ltr", i18nRef.current)}
-          />
-          <FormControlLabel
-            value="rtl"
-            control={<Radio />}
-            label={doI18n("library:pankosmia-rcl:rtl", i18nRef.current)}
-          />
+          <Box sx={{ display: "flex", flexDirection: "column" }}>
+            <FormControlLabel
+              value="ltr"
+              control={<Radio />}
+              label={doI18n("library:pankosmia-rcl:ltr", i18nRef.current)}
+            />
+            <FormControlLabel
+              value="rtl"
+              control={<Radio />}
+              label={doI18n("library:pankosmia-rcl:rtl", i18nRef.current)}
+            />
+          </Box>
         </RadioGroup>
       </FormControl>
     </Box>

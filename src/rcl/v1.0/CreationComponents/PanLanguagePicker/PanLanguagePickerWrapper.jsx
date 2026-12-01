@@ -3,7 +3,6 @@ import PanLanguagePicker from "./PanLanguagePicker";
 import { doI18n } from "pankosmia-lib/i18n";
 import { useContext } from "react";
 import I18nContext from "../../../contexts/i18nContext";
-import useResponsiveVariables from "../../responsiveVariable";
 
 export default function PanLanguagePickerWrapper({
   readOnly = true,
@@ -12,7 +11,6 @@ export default function PanLanguagePickerWrapper({
   setIsValid,
 }) {
   const { i18nRef } = useContext(I18nContext);
-  const { panGapContentMedium, panGapContentSmall } = useResponsiveVariables();
 
   const rows = [
     {
@@ -25,26 +23,27 @@ export default function PanLanguagePickerWrapper({
     },
     {
       label: "library:pankosmia-rcl:script_direction",
-      value: currentLanguage.script_direction,
+      // show the readable text instead of the raw "ltr" / "rtl"
+      value: doI18n(
+        currentLanguage.script_direction === "rtl"
+          ? "library:pankosmia-rcl:rtl"
+          : "library:pankosmia-rcl:ltr",
+        i18nRef.current,
+      ),
     },
   ];
 
   return readOnly ? (
-    <Box
-      sx={{
-        display: "grid",
-        gridTemplateColumns: "max-content 1fr",
-        alignItems: "center",
-        columnGap: panGapContentMedium,
-        rowGap: panGapContentSmall,
-      }}
-    >
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
       {rows.map(({ label, value }) => (
-        <Box key={label} sx={{ display: "contents" }}>
-          <Typography variant="h6">{doI18n(label, i18nRef.current)}</Typography>
-          <Typography sx={{ color: "text.secondary" }} variant="body1">
-            {value}
+        <Box key={label}>
+          <Typography
+            variant="caption"
+            sx={{ display: "block", color: "text.secondary" }}
+          >
+            {doI18n(label, i18nRef.current)}
           </Typography>
+          <Typography variant="body1">{value}</Typography>
         </Box>
       ))}
     </Box>
