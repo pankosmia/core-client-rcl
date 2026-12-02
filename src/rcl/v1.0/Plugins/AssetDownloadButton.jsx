@@ -101,12 +101,17 @@ export default function AssetDownloadButton({ asset, actionButtonPlugin }) {
     <>
       <Tooltip
         title={
-          !isElectron ||
-          (!enabledRef.current &&
-            doI18n(
-              "library:pankosmia-rcl:tooltip_offline_mode",
-              i18nRef.current,
-            ))
+          !isElectron
+            ? doI18n(
+                "library:pankosmia-rcl:download_unavailable_tip",
+                i18nRef.current,
+              )
+            : !enabledRef.current
+              ? doI18n(
+                  "library:pankosmia-rcl:tooltip_offline_mode",
+                  i18nRef.current,
+                )
+              : ""
         }
       >
         <span style={{ alignSelf: "center" }}>
