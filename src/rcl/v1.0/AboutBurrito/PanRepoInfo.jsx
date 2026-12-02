@@ -33,12 +33,12 @@ const editMode = true; // passed to the copyright helpers
  * @param repoSummary      burrito summary of the repo (same shape as
  *                         /api/burrito/metadata/summary/<path>), must contain
  *                         `local_path` (or `path`), used for saving
- * @param readOnly         true → view only, no edit button
+ * @param readOnly         true → view only, no "Edit data" button
  * @param defaultEditMode  start in edit mode (ignored when readOnly)
  * @param onSaved          (updatedSummary) => void, called after a successful save
  *                         with the summary merged with the saved values
  * @param renderActions    optional ({ isEditMode, canSave, isSaving, save, cancel }) => node
- *                         replaces the default Save button (return null to hide it)
+ *                         extra actions rendered under the content (nothing by default)
  */
 export default function PanRepoInfo({
   repoSummary,
@@ -149,6 +149,9 @@ export default function PanRepoInfo({
       language_name: data.language_name ?? "",
       script_direction: data.script_direction ?? "",
     });
+    // The language picker only reports its validity once its tab is shown,
+    // so start from "valid if the repo already has a language"
+    setLanguageIsValid(Boolean(data.language_code));
     if (data.copyright !== undefined) {
       const parsed = parseCopyright(data.copyright, { editMode });
       setCopyright(parsed.copyright);
@@ -182,17 +185,10 @@ export default function PanRepoInfo({
     setTab(newValue);
   };
 
+  // Leave edit mode and drop the changes
   const cancel = () => {
     initFromSummary(base);
     setEditModeState(false);
-  };
-
-  const handleToggleEditMode = () => {
-    if (isEditMode) {
-      cancel(); // leaving edit mode cancels the changes
-    } else {
-      setEditModeState(true);
-    }
   };
 
   // Body sent to POST /api/burrito/metadata/edit/<repo_path>
@@ -238,44 +234,59 @@ export default function PanRepoInfo({
     return <CircularProgress />;
   }
 
-  const actions = renderActions ? (
-    renderActions({ isEditMode, canSave, isSaving, save, cancel })
-  ) : isEditMode ? (
-    <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
-      <Button variant="contained" disabled={!canSave} onClick={save}>
-        {t("library:pankosmia-rcl:edit")}
-      </Button>
-    </Box>
-  ) : null;
+  const actions = renderActions
+    ? renderActions({ isEditMode, canSave, isSaving, save, cancel })
+    : null;
 
   return (
     <Box>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          mb: 2,
-          borderBottom: 1,
-          borderColor: "divider",
-        }}
-      >
-        <Tabs value={tab} onChange={handleTabChange}>
-          <Tab value="details" label={t("library:pankosmia-rcl:details")} />
-          <Tab value="language" label={t("library:pankosmia-rcl:language")} />
-          <Tab value="copyright" label={t("library:pankosmia-rcl:copyright")} />
-        </Tabs>
+      {/* ---------- EDIT BAR ---------- */}
+      {!readOnly && (
+        <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mb: 2 }}>
+          {isEditMode ? (
+            <>
+              <Button size="small" variant="outlined" disabled>
+                {t("library:pankosmia-rcl:editing")}
+              </Button>
+              <Button
+                size="small"
+                variant="outlined"
+                onClick={cancel}
+                disabled={isSaving}
+              >
+                {t("library:pankosmia-rcl:cancel")}
+              </Button>
+              <Button
+                size="small"
+                variant="outlined"
+                onClick={save}
+                disabled={!canSave}
+              >
+                {t("library:pankosmia-rcl:save")}
+              </Button>
+            </>
+          ) : (
+            <Button
+              size="small"
+              variant="outlined"
+              onClick={() => setEditModeState(true)}
+            >
+              {t("library:pankosmia-rcl:edit_data")}
+            </Button>
+          )}
+        </Box>
+      )}
 
-        {!readOnly && (
-          <Button
-            size="small"
-            variant={isEditMode ? "contained" : "outlined"}
-            onClick={handleToggleEditMode}
-          >
-            {t("library:pankosmia-rcl:edit_mode")}
-          </Button>
-        )}
-      </Box>
+      {/* ---------- TABS ---------- */}
+      <Tabs
+        value={tab}
+        onChange={handleTabChange}
+        sx={{ mb: 2, borderBottom: 1, borderColor: "divider" }}
+      >
+        <Tab value="details" label={t("library:pankosmia-rcl:details")} />
+        <Tab value="language" label={t("library:pankosmia-rcl:language")} />
+        <Tab value="copyright" label={t("library:pankosmia-rcl:copyright")} />
+      </Tabs>
 
       {/* ---------- DETAILS ---------- */}
       {tab === "details" && (
