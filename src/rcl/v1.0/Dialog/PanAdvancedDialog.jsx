@@ -15,6 +15,7 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import { doI18n } from "pankosmia-lib/i18n";
 import I18nContext from "../../contexts/i18nContext";
+
 export default function PanAdvancedDialog({
   titleLabel,
   isOpen,
@@ -22,6 +23,7 @@ export default function PanAdvancedDialog({
   children,
   actionsButtonArray,
   requiredFieldsLabel = false,
+  header = null, // fixed content between the title and the scrolling content
 }) {
   const theme = useTheme();
   const downSm = useMediaQuery(theme.breakpoints.down("sm"));
@@ -33,7 +35,6 @@ export default function PanAdvancedDialog({
       sx={{ overflow: "hidden" }}
       onKeyDown={(event) => {
         if (event.key !== "Enter") return;
-        // Don't trigger on Enter inside a textarea
         const primaryAction = actionsButtonArray?.[1];
         if (
           primaryAction?.props?.actionFn &&
@@ -44,13 +45,13 @@ export default function PanAdvancedDialog({
         }
       }}
       slotProps={{
-        sx: {
-          overflow: "hidden !important",
-          display: "flex",
-          flexDirection: "column",
-        },
         paper: {
           component: "form",
+          sx: {
+            display: "flex",
+            flexDirection: "column",
+            overflow: "hidden",
+          },
         },
       }}
       maxWidth={"sm"}
@@ -93,21 +94,33 @@ export default function PanAdvancedDialog({
             },
           })}
       </DialogTitle>
-      {requiredFieldsLabel && (
+
+      {(header || requiredFieldsLabel) && (
         <Box
           sx={{
-            paddingTop: 2,
+            py: 2,
             px: 3,
+            flexShrink: 0,
+            display: "flex",
+            flexDirection: "column",
+            gap: 2,
           }}
         >
-          <Typography variant="subtitle2">
-            {doI18n(`library:pankosmia-rcl:required_field`, i18nRef.current)}
-          </Typography>
+          {requiredFieldsLabel && (
+            <Typography variant="subtitle2">
+              {doI18n(`library:pankosmia-rcl:required_field`, i18nRef.current)}
+            </Typography>
+          )}
+          {header}
         </Box>
       )}
+
       <DialogContent
         sx={{
-          py: "16px !important",
+          pb: "16px !important",
+          pt: header || requiredFieldsLabel ? "0px" : "16px !important",
+          flex: 1,
+          minHeight: 0,
         }}
       >
         {children}
