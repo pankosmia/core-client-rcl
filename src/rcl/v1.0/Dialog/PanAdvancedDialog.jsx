@@ -24,6 +24,7 @@ export default function PanAdvancedDialog({
   actionsButtonArray,
   requiredFieldsLabel = false,
   header = null, // fixed content between the title and the scrolling content
+  fullHeight = false, // on desktop, always use the max height instead of fitting the content
 }) {
   const theme = useTheme();
   const downSm = useMediaQuery(theme.breakpoints.down("sm"));
@@ -51,6 +52,8 @@ export default function PanAdvancedDialog({
             display: "flex",
             flexDirection: "column",
             overflow: "hidden",
+            // MUI's own default max-height for a non-fullscreen dialog
+            ...(fullHeight && !downSm && { height: "calc(100% - 64px)" }),
           },
         },
       }}
