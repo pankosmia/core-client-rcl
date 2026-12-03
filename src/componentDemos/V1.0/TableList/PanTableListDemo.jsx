@@ -12,25 +12,23 @@ export default function PanListTableDemo() {
   const [activeTab, setActiveTab] = useState(0);
   const { debugRef } = useContext(debugContext);
   const { enabledRef } = useContext(netContext);
+  async function getSummaries() {
+    const fullMetadataResponse = await getJson(
+      `/api/burrito/metadata/summaries`,
+    );
 
-  useEffect(() => {
-    async function getSummaries() {
-      const fullMetadataResponse = await getJson(
-        `/api/burrito/metadata/summaries`,
+    if (fullMetadataResponse.ok) {
+      const entry = Object.entries(fullMetadataResponse.json).map(
+        ([path, content]) => ({
+          ...content,
+          local_path: path,
+        }),
       );
 
-      if (fullMetadataResponse.ok) {
-        const entry = Object.entries(fullMetadataResponse.json).map(
-          ([path, content]) => ({
-            ...content,
-            local_path: path,
-          }),
-        );
-
-        setSummary(entry);
-      }
+      setSummary(entry);
     }
-
+  }
+  useEffect(() => {
     getSummaries();
   }, []);
 
@@ -79,6 +77,8 @@ export default function PanListTableDemo() {
           list={summary}
           onItemClick={handleItemClick}
           IconButtonSecondary={testButton}
+          infoReadOnly={false}
+          onInfoSaved={getSummaries()}
         />
       )}
       {activeTab === 1 && (
