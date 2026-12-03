@@ -233,6 +233,7 @@ export default function AssetDownloadButton({ asset, actionButtonPlugin }) {
       {status === "downloading" && (
         <>
           <LinearProgress
+            key={hasProgress ? "determinate" : "indeterminate"}
             variant={hasProgress ? "determinate" : "indeterminate"}
             value={hasProgress ? progress : undefined}
           />
