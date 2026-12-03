@@ -12,6 +12,7 @@ const LABEL_KEYS = {
   checking: "download_checking",
   idle: "download",
   downloading: "download_downloading",
+  installing: "download_installing",
   complete: "download_installed",
   error: "download_retry",
 };
@@ -141,6 +142,11 @@ export default function AssetDownloadButton({ asset, actionButtonPlugin }) {
       return;
     }
     const removeProgress = window.electronAPI[api.onProgress]((percent) => {
+      if (percent === "installing") {
+        setStatus("installing");
+        setProgress(null);
+        return;
+      }
       if (typeof percent === "number" && !Number.isNaN(percent)) {
         setProgress(Math.max(0, Math.min(100, percent)));
       }
@@ -215,6 +221,7 @@ export default function AssetDownloadButton({ asset, actionButtonPlugin }) {
             disabled={
               status === "checking" ||
               status === "downloading" ||
+              status === "installing" ||
               status === "complete" ||
               !isElectron ||
               !enabledRef.current
@@ -244,6 +251,18 @@ export default function AssetDownloadButton({ asset, actionButtonPlugin }) {
                   "library:pankosmia-rcl:download_downloading",
                   i18nRef.current,
                 )}
+          </Typography>
+        </>
+      )}
+
+      {status === "installing" && (
+        <>
+          <LinearProgress variant="indeterminate" />
+          <Typography variant="body2">
+            {doI18n(
+              "library:pankosmia-rcl:download_installing",
+              i18nRef.current,
+            )}
           </Typography>
         </>
       )}
