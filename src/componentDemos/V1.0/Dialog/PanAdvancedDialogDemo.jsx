@@ -1,10 +1,12 @@
 import { useContext, useState } from "react";
 import {
+  Box,
   Button,
   DialogContentText,
   Grid,
   TextField,
   Typography,
+  useTheme,
 } from "@mui/material";
 
 import PanAdvancedDialog from "../../../rcl/v1.0/Dialog/PanAdvancedDialog";
@@ -15,6 +17,7 @@ import { postEmpty } from "pankosmia-lib/http";
 export default function PanAdvancedDialogDemo() {
   const [openDialog1, setOpenDialog1] = useState(false);
   const [actionCount, setActionCount] = useState(0);
+  const theme = useTheme();
 
   const { typographyRef } = useContext(TypographyContext);
 
@@ -41,6 +44,18 @@ export default function PanAdvancedDialogDemo() {
           titleLabel="A Pointless Dialog"
           isOpen={openDialog1}
           requiredFieldsLabel
+          header={
+            <Box
+              sx={{
+                backgroundColor: theme.palette.secondary.main,
+
+                height: "40px",
+                width: "auto",
+              }}
+            >
+              40 px of height header that is sticky
+            </Box>
+          }
           closeFn={() => setOpenDialog1(false)}
           actionsButtonArray={PanDialogActionsArray({
             actionLabel: "Do it!",
