@@ -25,6 +25,7 @@ import {
   PanFullPageLayoutDemo,
   PanListTableDemo,
   CreationComponentsDemo,
+  SelectRessourcesDemo,
 } from "./componentDemos";
 
 import Demos from "./demoHelpers/Demos";
@@ -168,6 +169,7 @@ function App() {
             <Tab label="PanListTable" />
             <Tab label="Plugins" />
             <Tab label="Creations Components" />
+            <Tab label="Ressource filter" />
           </Tabs>
 
           {v1Tab === 0 && (
@@ -210,6 +212,11 @@ function App() {
           {v1Tab === 6 && (
             <Demo title="Creations Components">
               <CreationComponentsDemo />
+            </Demo>
+          )}
+          {v1Tab === 7 && (
+            <Demo title="Creations Components">
+              <SelectRessourcesDemo />
             </Demo>
           )}
         </>

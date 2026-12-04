@@ -6,12 +6,24 @@ import { getJson } from "pankosmia-lib/http";
 import { debugContext, netContext } from "../../../rcl";
 import { enqueueSnackbar } from "notistack";
 
+// Demo only: pretends to update the resource after 1.5 s.
+// In the app, pass the same function as PanDownload's `downloadFunction`
+// (called here with postType "fetch").
+const fakeUpdateFunction = (params, remoteRepoPath, postType) =>
+  new Promise((resolve) =>
+    setTimeout(() => {
+      console.log("update", remoteRepoPath, postType);
+      resolve({ ok: true, status: 200 });
+    }, 1500),
+  );
+
 export default function PanListTableDemo() {
   const [summary, setSummary] = useState(null);
   const [summaryDoor43, setSummaryDoor43] = useState(null);
   const [activeTab, setActiveTab] = useState(0);
   const { debugRef } = useContext(debugContext);
   const { enabledRef } = useContext(netContext);
+
   async function getSummaries() {
     const fullMetadataResponse = await getJson(
       `/api/burrito/metadata/summaries`,
@@ -28,6 +40,7 @@ export default function PanListTableDemo() {
       setSummary(entry);
     }
   }
+
   useEffect(() => {
     getSummaries();
   }, []);
@@ -78,7 +91,10 @@ export default function PanListTableDemo() {
           onItemClick={handleItemClick}
           IconButtonSecondary={testButton}
           infoReadOnly={false}
-          onInfoSaved={getSummaries()}
+          onInfoSaved={getSummaries}
+          // gives the "Check updates" button and the "Update" lines
+          updateFunction={fakeUpdateFunction}
+          onUpdated={getSummaries}
         />
       )}
       {activeTab === 1 && (
