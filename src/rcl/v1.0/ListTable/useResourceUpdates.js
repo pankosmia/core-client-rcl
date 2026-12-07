@@ -116,17 +116,17 @@ export default function useResourceUpdates({
       ).length;
       enqueueSnackbar(
         updatableCount > 0
-          ? t("pages:core-remote-resources:updates_found").replace(
+          ? t("library:pankosmia-rcl:updates_found").replace(
               "%%COUNT%%",
               updatableCount,
             )
-          : t("pages:core-remote-resources:no_updates_found"),
+          : t("library:pankosmia-rcl:no_updates_found"),
         { variant: updatableCount > 0 ? "info" : "success" },
       );
 
       if (failedSources.length > 0) {
         enqueueSnackbar(
-          `${t("pages:core-remote-resources:check_updates_failed")} : ${failedSources.join(", ")}`,
+          `${t("library:pankosmia-rcl:check_updates_failed")} : ${failedSources.join(", ")}`,
           { variant: "error" },
         );
       }
@@ -144,17 +144,14 @@ export default function useResourceUpdates({
     try {
       const response = await updateFunction({ row: entry }, path, "fetch");
       if (response.ok) {
-        enqueueSnackbar(
-          `${label} ${t("pages:core-remote-resources:updated")}`,
-          {
-            variant: "success",
-          },
-        );
+        enqueueSnackbar(`${label} ${t("library:pankosmia-rcl:updated")}`, {
+          variant: "success",
+        });
         setStatus(path, "upToDate");
         onUpdated?.(entry);
       } else {
         enqueueSnackbar(
-          `${label} ${t("pages:core-remote-resources:failed")} : ${
+          `${label} ${t("library:pankosmia-rcl:failed")} : ${
             response.error?.reason ?? ""
           } (${response.status})`,
           { variant: "error" },
@@ -163,7 +160,7 @@ export default function useResourceUpdates({
       }
     } catch (e) {
       console.error(e);
-      enqueueSnackbar(`${label} ${t("pages:core-remote-resources:failed")}`, {
+      enqueueSnackbar(`${label} ${t("library:pankosmia-rcl:failed")}`, {
         variant: "error",
       });
       setStatus(path, "updatable");
