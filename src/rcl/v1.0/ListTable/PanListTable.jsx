@@ -44,6 +44,10 @@ const stopRowEvents = {
 
 /**
  * @param list                 array of burrito summaries
+ * @param renderStartIcon      optional (entry) => node, icon shown at the start of
+ *                             each row (e.g. download / downloading / downloaded).
+ *                             It is not a button: clicking it clicks the row
+ *                             (onItemClick)
  * @param IconButtonSecondary  optional node shown after the info button (e.g. the 3-dots)
  * @param onItemClick          optional (entry) => void, called when a row is clicked
  * @param infoReadOnly         true (default) → the info dialog is view only,
@@ -60,13 +64,13 @@ const stopRowEvents = {
  */
 export default function PanListTable({
   list,
+  renderStartIcon = null,
   IconButtonSecondary = null,
   onItemClick,
   infoReadOnly = true,
   onInfoSaved,
   updateFunction,
   onUpdated,
-  enableInternet,
 }) {
   const { i18nRef } = useContext(I18nContext);
   const { enabledRef } = useContext(NetContext);
@@ -121,6 +125,19 @@ export default function PanListTable({
     return <CircularProgress />;
   }
 
+  // Nothing to show (no update button either: there is nothing to check)
+  if (list.length === 0) {
+    return (
+      <Typography
+        variant="caption"
+        color="textSecondary"
+        sx={{ display: "block", px: 1, py: 1 }}
+      >
+        {t("library:pankosmia-rcl:list_empty")}
+      </Typography>
+    );
+  }
+
   return (
     <>
       {canUpdate && (
@@ -166,9 +183,29 @@ export default function PanListTable({
                   minWidth: 0,
                   gap: 1,
                   px: 1,
+                  // ListItemButton has 8px top/bottom padding by default, a Box has
+                  // none: set it on both so clickable and non-clickable rows match
+                  py: 1,
                   borderRadius: 1,
                 }}
               >
+                {/* Start icon: only shows a state, the click goes to the row */}
+                {renderStartIcon && (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      alignSelf: "center", // the Row uses flex-start, the design centers the icon
+                      flexShrink: 0,
+                      width: 40,
+                      color: "action.active",
+                    }}
+                  >
+                    {renderStartIcon(e)}
+                  </Box>
+                )}
+
                 {/* Content */}
                 <Box
                   sx={{
@@ -263,19 +300,37 @@ export default function PanListTable({
                 <List component="div" disablePadding>
                   <ListItemButton
                     component="div"
-                    dense
                     disabled={updateStatus === "updating"}
                     onClick={() => requireInternet(() => updateEntry(e))}
-                    sx={{ pl: 4, borderRadius: 1 }}
+                    // Design: 32px high = 24px content + 8px bottom padding, no top padding.
+                    // Left padding: 32px, or 72px when the row has a start icon
+                    sx={{
+                      boxSizing: "border-box",
+                      height: 32,
+                      minHeight: 0,
+                      pt: 0,
+                      pb: "8px",
+                      pl: renderStartIcon ? "72px" : "32px",
+                      alignItems: "center",
+                      borderRadius: 1,
+                    }}
                   >
-                    <ListItemIcon>
+                    <ListItemIcon
+                      sx={{
+                        minWidth: 36,
+                        height: 24,
+                        display: "flex",
+                        alignItems: "center",
+                      }}
+                    >
                       {updateStatus === "updating" ? (
                         <CircularProgress size={20} />
                       ) : (
-                        <Update />
+                        <Update sx={{ fontSize: 24 }} />
                       )}
                     </ListItemIcon>
                     <ListItemText
+                      sx={{ m: 0 }} // default margins would push the height past 24px
                       primary={`${t("library:pankosmia-rcl:update")} ${abbreviation.toUpperCase()}`}
                     />
                   </ListItemButton>

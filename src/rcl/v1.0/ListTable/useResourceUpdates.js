@@ -40,11 +40,15 @@ export default function useResourceUpdates({
     if (!list) return;
     setChecking(true);
     try {
+      // Only resources that come from a remote repo AND are on disk
+      // (a local `timestamp` to compare with).
+      // local_path looks like "git.door43.org/BurritoTruck/fr_psle"
       const remoteEntries = list.filter(
         (r) =>
           r.local_path &&
           !r.local_path.startsWith("_local_") &&
-          r.local_path.split("/").length > 2,
+          r.local_path.split("/").length > 2 &&
+          typeof r.timestamp === "number",
       );
 
       // One request per source ("git.door43.org/BurritoTruck")
@@ -106,9 +110,23 @@ export default function useResourceUpdates({
       }
       setUpdates(newUpdates);
 
+      // How many resources can be updated
+      const updatableCount = Object.values(newUpdates).filter(
+        (status) => status === "updatable",
+      ).length;
+      enqueueSnackbar(
+        updatableCount > 0
+          ? t("pages:core-remote-resources:updates_found").replace(
+              "%%COUNT%%",
+              updatableCount,
+            )
+          : t("pages:core-remote-resources:no_updates_found"),
+        { variant: updatableCount > 0 ? "info" : "success" },
+      );
+
       if (failedSources.length > 0) {
         enqueueSnackbar(
-          `${t("library:pankosmia-rcl:check_updates_failed")} : ${failedSources.join(", ")}`,
+          `${t("pages:core-remote-resources:check_updates_failed")} : ${failedSources.join(", ")}`,
           { variant: "error" },
         );
       }
@@ -126,14 +144,17 @@ export default function useResourceUpdates({
     try {
       const response = await updateFunction({ row: entry }, path, "fetch");
       if (response.ok) {
-        enqueueSnackbar(`${label} ${t("library:pankosmia-rcl:updated")}`, {
-          variant: "success",
-        });
+        enqueueSnackbar(
+          `${label} ${t("pages:core-remote-resources:updated")}`,
+          {
+            variant: "success",
+          },
+        );
         setStatus(path, "upToDate");
         onUpdated?.(entry);
       } else {
         enqueueSnackbar(
-          `${label} ${t("library:pankosmia-rcl:failed")} : ${
+          `${label} ${t("pages:core-remote-resources:failed")} : ${
             response.error?.reason ?? ""
           } (${response.status})`,
           { variant: "error" },
@@ -142,7 +163,7 @@ export default function useResourceUpdates({
       }
     } catch (e) {
       console.error(e);
-      enqueueSnackbar(`${label} ${t("library:pankosmia-rcl:failed")}`, {
+      enqueueSnackbar(`${label} ${t("pages:core-remote-resources:failed")}`, {
         variant: "error",
       });
       setStatus(path, "updatable");
