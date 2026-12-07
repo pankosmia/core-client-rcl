@@ -12,16 +12,25 @@ import TypographyContext from "../../../rcl/contexts/typographyContext";
 import { postEmpty } from "pankosmia-lib/http";
 import PanDialogActionsArray from "../../../rcl/v1.0/Dialog/PanDialogActionsArray";
 import PanBasicDialog from "../../../rcl/v1.0/Dialog/PanBasicDialog";
+import PanDialogInternetRequired from "../../../rcl/v1.0/Dialog/PanDialogInternetRequired";
 
 export default function PanBasicDialogDemo() {
   const [openDialog1, setOpenDialog1] = useState(false);
   const [actionCount, setActionCount] = useState(0);
+  const [internetRequired, setInternetRequired] = useState(false);
+  const [internetAccepted, setInternetAccepted] = useState(0);
 
   const { typographyRef } = useContext(TypographyContext);
 
   const handleAction = () => {
     setActionCount((count) => count + 1);
     console.log("button pressed");
+  };
+
+  // Called when "Accept" is pressed in the internet required dialog
+  const handleInternetAccepted = () => {
+    setInternetAccepted((count) => count + 1);
+    console.log("internet accepted");
   };
 
   return (
@@ -94,6 +103,23 @@ export default function PanBasicDialogDemo() {
             />
           </Box>
         </PanBasicDialog>
+      </Grid>
+
+      <Grid size={4}>
+        <Button variant="contained" onClick={() => setInternetRequired(true)}>
+          Test PanDialogInternetRequired
+        </Button>
+
+        <Typography sx={{ mt: 2 }}>
+          Accepted: <strong>{internetAccepted}</strong>
+        </Typography>
+
+        <PanDialogInternetRequired
+          internetRequired={internetRequired}
+          setInternetRequired={setInternetRequired}
+          ActionButton={handleInternetAccepted}
+          nameProduct="Demo App"
+        />
       </Grid>
     </Grid>
   );

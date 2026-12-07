@@ -20,6 +20,7 @@ import AppBarDemo from "./V1.0/AppBar/AppBarDemo";
 import PanFullPageLayoutDemo from "./V1.0/FullPageLayout/PanFullPageLayoutDemo";
 import PanListTableDemo from "./V1.0/TableList/PanTableListDemo";
 import CreationComponentsDemo from "./V1.0/CreationComponents/CreationComponentsDemo";
+import SelectRessourcesDemo from "./V1.0/SelectRessourcesDemo/SelectRessourceDemo";
 export {
   InternetSwitchDemo,
   AppbarHamburgerDemo,
@@ -43,4 +44,5 @@ export {
   PanFullPageLayoutDemo,
   PanListTableDemo,
   CreationComponentsDemo,
+  SelectRessourcesDemo,
 };

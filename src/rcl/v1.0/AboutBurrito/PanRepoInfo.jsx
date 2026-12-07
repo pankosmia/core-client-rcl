@@ -21,7 +21,7 @@ import {
   parseCopyright,
   buildCopyrightString,
 } from "../CreationComponents/PanCopyright/PanCopyrightUtils";
-
+import { enqueueSnackbar } from "notistack";
 import I18nContext from "../../contexts/i18nContext";
 import DebugContext from "../../contexts/debugContext";
 
@@ -218,17 +218,22 @@ export default function PanRepoInfo({
         const updated = { ...base, ...payload };
         setBase(updated);
         setEditModeState(false);
-        onSaved?.(updated);
+        onSaved?.(repoPath);
       } else {
         console.error(t("library:pankosmia-rcl:error_data"), response);
+        enqueueSnackbar(t("library:pankosmia-rcl:error_data"), {
+          variant: "error",
+        });
       }
     } catch (e) {
       console.error(e);
+      enqueueSnackbar(t("library:pankosmia-rcl:error_data"), {
+        variant: "error",
+      });
     } finally {
       setIsSaving(false);
     }
   };
-
   /* ----------------------------- render ----------------------------- */
   if (!repoInfo) {
     return <CircularProgress />;
