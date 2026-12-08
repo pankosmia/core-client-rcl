@@ -55,6 +55,7 @@ import PanLanguagePickerWrapper from "./v1.0/CreationComponents/PanLanguagePicke
 import PanRepoInfo from "./v1.0/AboutBurrito/PanRepoInfo";
 import SelectRessourcesHeader from "./v1.0/SelectRessources/SelectRessourcesHeader";
 import PanDialogInternetRequired from "./v1.0/Dialog/PanDialogInternetRequired";
+import FullPageLayout from "./v1.0/FullPageLayout/FullPageLayout";
 export {
   AssetDownloadButton,
   AssetDownloadDialog,
@@ -113,4 +114,5 @@ export {
   PanRepoInfo,
   SelectRessourcesHeader,
   PanDialogInternetRequired,
+  FullPageLayout,
 };
