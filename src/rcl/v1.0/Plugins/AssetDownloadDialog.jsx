@@ -52,6 +52,7 @@ export default function AssetDownloadDialog({
         <AssetDownloadButton
           asset={asset}
           actionButtonPlugin={actionButtonPlugin}
+          positionCenter
         />
       </Stack>
     </PanBasicDialog>

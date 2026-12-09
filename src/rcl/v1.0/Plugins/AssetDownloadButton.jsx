@@ -63,7 +63,11 @@ function formatDownloadSize(bytes, locales) {
   }).format(megabytes);
 }
 
-export default function AssetDownloadButton({ asset, actionButtonPlugin }) {
+export default function AssetDownloadButton({
+  asset,
+  actionButtonPlugin,
+  positionCenter = false,
+}) {
   const { i18nRef } = useContext(I18nContext);
   const { enabledRef } = useContext(NetContext);
   const isOnline = !!enabledRef.current;
@@ -203,39 +207,43 @@ export default function AssetDownloadButton({ asset, actionButtonPlugin }) {
 
   return (
     <>
-      <Tooltip title={tooltipText}>
-        <span style={{ alignSelf: "center" }}>
-          <Button
-            size="medium"
-            variant="contained"
-            startIcon={
-              status === "complete" ? (
-                <CheckCircleIcon />
-              ) : status === "error" ? (
-                <ErrorIcon />
-              ) : (
-                <DownloadIcon />
-              )
-            }
-            onClick={handleInstall}
-            disabled={
-              status === "checking" ||
-              status === "downloading" ||
-              status === "installing" ||
-              status === "complete" ||
-              !isElectron ||
-              !enabledRef.current
-            }
-          >
-            {labelText}
-            {formattedSize && (
-              <span style={{ marginInlineStart: "0.4em", opacity: 0.85 }}>
-                ({formattedSize})
-              </span>
-            )}
-          </Button>
-        </span>
-      </Tooltip>
+      <div
+        style={{ width: "100%", textAlign: positionCenter ? "center" : "left" }}
+      >
+        <Tooltip title={tooltipText}>
+          <span>
+            <Button
+              size="medium"
+              variant="contained"
+              startIcon={
+                status === "complete" ? (
+                  <CheckCircleIcon />
+                ) : status === "error" ? (
+                  <ErrorIcon />
+                ) : (
+                  <DownloadIcon />
+                )
+              }
+              onClick={handleInstall}
+              disabled={
+                status === "checking" ||
+                status === "downloading" ||
+                status === "installing" ||
+                status === "complete" ||
+                !isElectron ||
+                !enabledRef.current
+              }
+            >
+              {labelText}
+              {formattedSize && (
+                <span style={{ marginInlineStart: "0.4em", opacity: 0.85 }}>
+                  ({formattedSize})
+                </span>
+              )}
+            </Button>
+          </span>
+        </Tooltip>
+      </div>
 
       {status === "downloading" && (
         <>
