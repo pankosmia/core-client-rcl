@@ -1,5 +1,11 @@
 import { useState, useEffect, useContext } from "react";
-import { Button, LinearProgress, Typography, Tooltip } from "@mui/material";
+import {
+  Button,
+  LinearProgress,
+  Typography,
+  Tooltip,
+  Box,
+} from "@mui/material";
 import CheckCircleIcon from "@mui/icons-material/CheckOutlined";
 import ErrorIcon from "@mui/icons-material/ErrorOutlined";
 import DownloadIcon from "@mui/icons-material/SaveAltOutlined";
@@ -207,8 +213,13 @@ export default function AssetDownloadButton({
 
   return (
     <>
-      <div
-        style={{ width: "100%", textAlign: positionCenter ? "center" : "left" }}
+      <Box
+        style={{
+          width: "100%",
+          textAlign: positionCenter && "center",
+          display: "flex",
+          flexDirection: "column",
+        }}
       >
         <Tooltip title={tooltipText}>
           <span>
@@ -235,15 +246,19 @@ export default function AssetDownloadButton({
               }
             >
               {labelText}
-              {formattedSize && (
-                <span style={{ marginInlineStart: "0.4em", opacity: 0.85 }}>
-                  ({formattedSize})
-                </span>
-              )}
             </Button>
           </span>
         </Tooltip>
-      </div>
+        {formattedSize && (
+          <Typography
+            variant="caption"
+            color="textSecondary"
+            sx={{ paddingTop: "3px" }}
+          >
+            {formattedSize}
+          </Typography>
+        )}
+      </Box>
 
       {status === "downloading" && (
         <>
