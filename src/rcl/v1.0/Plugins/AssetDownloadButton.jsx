@@ -1,5 +1,11 @@
 import { useState, useEffect, useContext } from "react";
-import { Button, LinearProgress, Typography, Tooltip } from "@mui/material";
+import {
+  Button,
+  LinearProgress,
+  Typography,
+  Tooltip,
+  Box,
+} from "@mui/material";
 import CheckCircleIcon from "@mui/icons-material/CheckOutlined";
 import ErrorIcon from "@mui/icons-material/ErrorOutlined";
 import DownloadIcon from "@mui/icons-material/SaveAltOutlined";
@@ -203,39 +209,45 @@ export default function AssetDownloadButton({ asset, actionButtonPlugin }) {
 
   return (
     <>
-      <Tooltip title={tooltipText}>
-        <span style={{ alignSelf: "center" }}>
-          <Button
-            size="medium"
-            variant="contained"
-            startIcon={
-              status === "complete" ? (
-                <CheckCircleIcon />
-              ) : status === "error" ? (
-                <ErrorIcon />
-              ) : (
-                <DownloadIcon />
-              )
-            }
-            onClick={handleInstall}
-            disabled={
-              status === "checking" ||
-              status === "downloading" ||
-              status === "installing" ||
-              status === "complete" ||
-              !isElectron ||
-              !enabledRef.current
-            }
+      <Box>
+        <Tooltip title={tooltipText}>
+          <span>
+            <Button
+              size="medium"
+              variant="contained"
+              startIcon={
+                status === "complete" ? (
+                  <CheckCircleIcon />
+                ) : status === "error" ? (
+                  <ErrorIcon />
+                ) : (
+                  <DownloadIcon />
+                )
+              }
+              onClick={handleInstall}
+              disabled={
+                status === "checking" ||
+                status === "downloading" ||
+                status === "installing" ||
+                status === "complete" ||
+                !isElectron ||
+                !enabledRef.current
+              }
+            >
+              {labelText}
+            </Button>
+          </span>
+        </Tooltip>
+        {formattedSize && (
+          <Typography
+            variant="caption"
+            color="textSecondary"
+            sx={{ paddingTop: "3px" }}
           >
-            {labelText}
-            {formattedSize && (
-              <span style={{ marginInlineStart: "0.4em", opacity: 0.85 }}>
-                ({formattedSize})
-              </span>
-            )}
-          </Button>
-        </span>
-      </Tooltip>
+            {formattedSize}
+          </Typography>
+        )}
+      </Box>
 
       {status === "downloading" && (
         <>
