@@ -69,11 +69,7 @@ function formatDownloadSize(bytes, locales) {
   }).format(megabytes);
 }
 
-export default function AssetDownloadButton({
-  asset,
-  actionButtonPlugin,
-  positionCenter = false,
-}) {
+export default function AssetDownloadButton({ asset, actionButtonPlugin }) {
   const { i18nRef } = useContext(I18nContext);
   const { enabledRef } = useContext(NetContext);
   const isOnline = !!enabledRef.current;
@@ -213,14 +209,7 @@ export default function AssetDownloadButton({
 
   return (
     <>
-      <Box
-        style={{
-          width: "100%",
-          textAlign: positionCenter && "center",
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
+      <Box>
         <Tooltip title={tooltipText}>
           <span>
             <Button

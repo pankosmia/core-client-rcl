@@ -49,11 +49,23 @@ export default function AssetDownloadDialog({
             {doI18n(`library:pankosmia-rcl:need_ffmpeg`, i18nRef.current)}
           </Typography>
         )}
-        <AssetDownloadButton
-          asset={asset}
-          actionButtonPlugin={actionButtonPlugin}
-          positionCenter
-        />
+        <Box
+          sx={{
+            width: "100%",
+            "& > .MuiBox-root > span": {
+              display: "flex",
+              justifyContent: "center",
+            },
+            "& > .MuiBox-root > .MuiTypography-root": {
+              textAlign: "center",
+            },
+          }}
+        >
+          <AssetDownloadButton
+            asset={asset}
+            actionButtonPlugin={actionButtonPlugin}
+          />
+        </Box>
       </Stack>
     </PanBasicDialog>
   );
