@@ -5,6 +5,7 @@ import Header from "../Header/Header";
 import { doI18n } from "pankosmia-lib/i18n";
 import netContext from "../contexts/netContext";
 import i18nContext from "../contexts/i18nContext";
+import BasiqueAppBar from "../v1.0/AppBar/BasiqueAppBar";
 
 function SpSpaPage({
   titleKey,
@@ -58,11 +59,7 @@ function SpSpaPage({
   return (
     <>
       <Box>
-        <Header
-          titleKey={titleKey || null}
-          widget={widget || null}
-          currentId={currentId}
-        />
+        <BasiqueAppBar titleKey={titleKey || null} />
       </Box>
       <Box
         sx={{
