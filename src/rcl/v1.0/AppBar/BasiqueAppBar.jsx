@@ -14,7 +14,7 @@ export default function BasiqueAppBar({ titleKey }) {
         size="medium"
         edge="start"
         color="inherit"
-        onClick={() => (window.location.href = "/workspace")}
+        onClick={() => (window.location.href = "ensemble-workspace")}
       >
         <ArrowBackOutlinedIcon
           sx={{
