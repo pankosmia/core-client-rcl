@@ -183,11 +183,21 @@ export default function PanListTableDemo() {
     {
       label: "Full (local)",
       description:
-        "Clickable rows, 3-dots button, editable info dialog, check updates.",
+        "Clickable rows, per-resource 3-dots button, editable info dialog, check updates.",
       props: {
         list: summary,
         onItemClick: handleItemClick,
-        IconButtonSecondary: testButton,
+        renderSecondaryAction: (entry) => (
+          <IconButton
+            onClick={() =>
+              enqueueSnackbar(`Action: ${entry.local_path}`, {
+                variant: "info",
+              })
+            }
+          >
+            <MoreVertIcon />
+          </IconButton>
+        ),
         infoReadOnly: false,
         onInfoSaved: getSummaries,
         updateFunction: fakeUpdateFunction,

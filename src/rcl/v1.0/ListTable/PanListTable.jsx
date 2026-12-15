@@ -49,6 +49,8 @@ const stopRowEvents = {
  *                             It is not a button: clicking it clicks the row
  *                             (onItemClick)
  * @param IconButtonSecondary  optional node shown after the info button (e.g. the 3-dots)
+ * @param renderSecondaryAction optional (entry) => node shown after the info button;
+ *                             takes precedence over IconButtonSecondary
  * @param onItemClick          optional (entry) => void, called when a row is clicked
  * @param infoReadOnly         true (default) → the info dialog is view only,
  *                             false → the user can switch to edit mode in it
@@ -66,6 +68,7 @@ export default function PanListTable({
   list,
   renderStartIcon = null,
   IconButtonSecondary = null,
+  renderSecondaryAction,
   onItemClick,
   infoReadOnly = true,
   onInfoSaved,
@@ -291,7 +294,9 @@ export default function PanListTable({
                   <IconButton onClick={() => setInfoEntry(e)}>
                     <InfoOutlined />
                   </IconButton>
-                  {IconButtonSecondary}
+                  {renderSecondaryAction
+                    ? renderSecondaryAction(e)
+                    : IconButtonSecondary}
                 </Box>
               </Row>
 
