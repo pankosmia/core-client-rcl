@@ -213,7 +213,7 @@ export default function PanListTableDemo() {
         onItemClick: download,
         updateFunction: fakeUpdateFunction,
         onUpdated: getSummaries,
-        IconButtonSecondary: testButton,
+        renderSecondaryAction: () => testButton,
         renderStartIcon: downloadIcon,
       },
     },
@@ -239,7 +239,7 @@ export default function PanListTableDemo() {
         "No `onItemClick`: the row does not react, the 3-dots button still works.",
       props: {
         list: summary,
-        IconButtonSecondary: testButton,
+        renderSecondaryAction: () => testButton,
       },
     },
     {
@@ -279,7 +279,7 @@ export default function PanListTableDemo() {
       props: {
         list: shortList,
         onItemClick: handleItemClick,
-        IconButtonSecondary: testButton,
+        renderSecondaryAction: () => testButton,
       },
     },
     {
