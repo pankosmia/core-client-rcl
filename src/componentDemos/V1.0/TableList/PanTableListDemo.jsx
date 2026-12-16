@@ -183,11 +183,21 @@ export default function PanListTableDemo() {
     {
       label: "Full (local)",
       description:
-        "Clickable rows, 3-dots button, editable info dialog, check updates.",
+        "Clickable rows, per-resource 3-dots button, editable info dialog, check updates.",
       props: {
         list: summary,
         onItemClick: handleItemClick,
-        IconButtonSecondary: testButton,
+        renderSecondaryAction: (entry) => (
+          <IconButton
+            onClick={() =>
+              enqueueSnackbar(`Action: ${entry.local_path}`, {
+                variant: "info",
+              })
+            }
+          >
+            <MoreVertIcon />
+          </IconButton>
+        ),
         infoReadOnly: false,
         onInfoSaved: getSummaries,
         updateFunction: fakeUpdateFunction,
@@ -203,7 +213,7 @@ export default function PanListTableDemo() {
         onItemClick: download,
         updateFunction: fakeUpdateFunction,
         onUpdated: getSummaries,
-        IconButtonSecondary: testButton,
+        renderSecondaryAction: () => testButton,
         renderStartIcon: downloadIcon,
       },
     },
@@ -229,7 +239,7 @@ export default function PanListTableDemo() {
         "No `onItemClick`: the row does not react, the 3-dots button still works.",
       props: {
         list: summary,
-        IconButtonSecondary: testButton,
+        renderSecondaryAction: () => testButton,
       },
     },
     {
@@ -269,7 +279,7 @@ export default function PanListTableDemo() {
       props: {
         list: shortList,
         onItemClick: handleItemClick,
-        IconButtonSecondary: testButton,
+        renderSecondaryAction: () => testButton,
       },
     },
     {
