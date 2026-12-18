@@ -1,7 +1,9 @@
 import { useContext, useState } from "react";
 import {
   Button,
+  Checkbox,
   DialogContentText,
+  FormControlLabel,
   Grid,
   Box,
   Typography,
@@ -16,7 +18,12 @@ import PanDialogInternetRequired from "../../../rcl/v1.0/Dialog/PanDialogInterne
 
 export default function PanBasicDialogDemo() {
   const [openDialog1, setOpenDialog1] = useState(false);
+  const [openCloseButtonDialog, setOpenCloseButtonDialog] = useState(false);
+  const [openActionButtonDialog, setOpenActionButtonDialog] = useState(false);
+  const [isCloseDisabled, setIsCloseDisabled] = useState(true);
+  const [isActionDisabled, setIsActionDisabled] = useState(true);
   const [actionCount, setActionCount] = useState(0);
+  const [disabledActionCount, setDisabledActionCount] = useState(0);
   const [internetRequired, setInternetRequired] = useState(false);
   const [internetAccepted, setInternetAccepted] = useState(0);
 
@@ -102,6 +109,80 @@ export default function PanBasicDialogDemo() {
               placeholder="Enter should not trigger the action here"
             />
           </Box>
+        </PanBasicDialog>
+      </Grid>
+
+      <Grid size={4}>
+        <Button
+          variant="contained"
+          onClick={() => setOpenCloseButtonDialog(true)}
+        >
+          Test disabled close button
+        </Button>
+
+        <PanBasicDialog
+          titleLabel="Close button state"
+          isOpen={openCloseButtonDialog}
+          closeFn={() => setOpenCloseButtonDialog(false)}
+          actionsButtonArray={PanDialogActionsArray({
+            closeFn: () => setOpenCloseButtonDialog(false),
+            closeLabel: "Close",
+            onlyCloseButton: true,
+            isCloseDisabled,
+          })}
+        >
+          <DialogContentText sx={{ mb: 2 }}>
+            Toggle this checkbox to enable or disable the only button in the
+            dialog.
+          </DialogContentText>
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={isCloseDisabled}
+                onChange={(event) => setIsCloseDisabled(event.target.checked)}
+              />
+            }
+            label="Disable close button"
+          />
+        </PanBasicDialog>
+      </Grid>
+
+      <Grid size={4}>
+        <Button
+          variant="contained"
+          onClick={() => setOpenActionButtonDialog(true)}
+        >
+          Test disabled action button
+        </Button>
+
+        <PanBasicDialog
+          titleLabel="Action button state"
+          isOpen={openActionButtonDialog}
+          closeFn={() => setOpenActionButtonDialog(false)}
+          actionsButtonArray={PanDialogActionsArray({
+            actionFn: () => setDisabledActionCount((count) => count + 1),
+            actionLabel: "Action",
+            closeFn: () => setOpenActionButtonDialog(false),
+            closeLabel: "Close",
+            closeOnAction: false,
+            isDisabled: isActionDisabled,
+          })}
+        >
+          <DialogContentText sx={{ mb: 2 }}>
+            Toggle this checkbox to enable or disable the action button.
+          </DialogContentText>
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={isActionDisabled}
+                onChange={(event) => setIsActionDisabled(event.target.checked)}
+              />
+            }
+            label="Disable action button"
+          />
+          <Typography sx={{ mt: 2 }}>
+            Action count: <strong>{disabledActionCount}</strong>
+          </Typography>
         </PanBasicDialog>
       </Grid>
 

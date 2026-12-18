@@ -71,6 +71,7 @@ export default function PanAdvancedDialog({
         {downSm && (
           <IconButton
             sx={{ color: theme.palette.primary.contrastText }}
+            disabled={actionsButtonArray?.[0]?.props?.isDisabled}
             onClick={() => {
               closeFn();
             }}

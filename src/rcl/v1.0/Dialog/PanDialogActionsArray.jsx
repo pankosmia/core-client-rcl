@@ -16,6 +16,8 @@ import PanDialogButton from "../../PanDialogInternals/PanDialogButton";
  *   Label displayed on the close button.
  * @param {boolean} [props.isDisabled]
  *   Disables the action button when true.
+ * @param {boolean} [props.isCloseDisabled]
+ *   Disables the close button when true.
  * @param {boolean} [props.closeOnAction=true]
  *   Whether the dialog should close automatically after the action executes.
  * @param {boolean} [props.onlyCloseButton=false]
@@ -27,6 +29,7 @@ export default function PanDialogActionsArray({
   closeFn,
   closeLabel,
   isDisabled,
+  isCloseDisabled = false,
   closeOnAction = true,
   onlyCloseButton = false,
   actionVariant,
@@ -37,7 +40,7 @@ export default function PanDialogActionsArray({
   return [
     <PanDialogButton
       actionFn={closeFn}
-      isDisabled={false}
+      isDisabled={isCloseDisabled}
       label={closeLabel}
       variant={closeVariant}
       isLoading={isLoading}
