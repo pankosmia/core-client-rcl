@@ -75,7 +75,7 @@ export default function PanListTable({
   onInfoSaved,
   updateFunction,
   onUpdated,
-  showCopyright,
+  showCopyright = true,
 }) {
   const { i18nRef } = useContext(I18nContext);
   const { enabledRef } = useContext(NetContext);
