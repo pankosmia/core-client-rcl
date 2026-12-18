@@ -63,6 +63,7 @@ const stopRowEvents = {
  *                             can be updated
  * @param onUpdated            optional (entry) => void, called after a successful
  *                             update (e.g. to reload the summaries)
+ * @param showCopyright       optional boolean, whether to show the copyright's tab in the info dialog
  */
 export default function PanListTable({
   list,
@@ -74,6 +75,7 @@ export default function PanListTable({
   onInfoSaved,
   updateFunction,
   onUpdated,
+  showCopyright,
 }) {
   const { i18nRef } = useContext(I18nContext);
   const { enabledRef } = useContext(NetContext);
@@ -359,6 +361,7 @@ export default function PanListTable({
       >
         {infoEntry && (
           <PanRepoInfo
+            showCopyright={showCopyright}
             repoSummary={infoEntry}
             readOnly={infoReadOnly}
             onSaved={(updated) => {

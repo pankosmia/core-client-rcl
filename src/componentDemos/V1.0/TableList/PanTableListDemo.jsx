@@ -226,6 +226,15 @@ export default function PanListTableDemo() {
       },
     },
     {
+      label: "Without copyright",
+      description:
+        "Open a resource's info dialog: showCopyright={false} hides the Copyright tab, leaving Details and Language.",
+      props: {
+        list: summary,
+        showCopyright: false,
+      },
+    },
+    {
       label: "Clickable only",
       description: "`list` + `onItemClick`, nothing else.",
       props: {
