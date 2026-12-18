@@ -46,6 +46,7 @@ export default function PanRepoInfo({
   defaultEditMode = false,
   onSaved,
   renderActions,
+  showCopyright = true,
 }) {
   const { i18nRef } = useContext(I18nContext);
   const { debugRef } = useContext(DebugContext);
@@ -290,7 +291,9 @@ export default function PanRepoInfo({
       >
         <Tab value="details" label={t("library:pankosmia-rcl:details")} />
         <Tab value="language" label={t("library:pankosmia-rcl:language")} />
-        <Tab value="copyright" label={t("library:pankosmia-rcl:copyright")} />
+        {showCopyright && (
+          <Tab value="copyright" label={t("library:pankosmia-rcl:copyright")} />
+        )}
       </Tabs>
 
       {/* ---------- DETAILS ---------- */}
